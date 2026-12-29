@@ -5,6 +5,7 @@
 当前课题：
 
 - [`/bundling`](https://learn.hewitt99.cn/bundling) 前端打包与性能
+- [`/react-fiber`](https://learn.hewitt99.cn/react-fiber) React Fiber
 
 练习都在浏览器里模拟，数字是示意数据。
 
@@ -37,6 +38,7 @@ On Vercel, `vercel.json` rewrites unknown paths to `index.html`, so refreshing `
 - `src/Hub.tsx` is the Chinese hub: intro, search, and category filter.
 - `src/topics/bundling/Page.tsx` is the bundling tutorial shell.
 - `src/lessons/` has one file per bundling lesson.
+- `src/topics/react-fiber/` is the React Fiber tutorial and its lessons.
 - `src/ui.tsx` contains the shared lesson layout, code panel, controls, and diagram helpers.
 - `src/styles.css` defines the theme and responsive layout.
 
@@ -72,3 +74,15 @@ The route is `/<slug>`. Do not add a topic to the registry until its page exists
 7. Loading: try defer, async, module, preload, and lazy routes.
 8. Measuring: apply optimizations and read the report.
 9. The Full Picture: assemble the whole pipeline.
+
+## React Fiber lessons
+
+1. Problem: the old stack reconciler blocked the main thread.
+2. Fiber node: `child`, `sibling`, and `return`.
+3. Work loop: begin, complete, and walk the linked tree.
+4. Double buffering: `current` and `workInProgress`.
+5. Render vs commit.
+6. Time slicing and yielding.
+7. Lanes and priorities.
+8. Reconciliation and keys.
+9. Hooks linked list, then the full picture.

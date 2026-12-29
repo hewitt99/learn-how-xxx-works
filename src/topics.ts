@@ -37,6 +37,16 @@ export const TOPICS: Topic[] = [
     description: '从一个过大的 bundle 出发，通过交互式小实验理解 module graph、chunk、code splitting、tree shaking、缓存、加载策略与性能测量。',
     load: () => import('./topics/bundling/Page'),
   },
+  {
+    slug: 'react-fiber',
+    title: 'React Fiber',
+    summary: '从会堵住主线程的递归协调出发，拆开 Fiber 链表、工作循环、双缓冲、时间切片和 lanes。',
+    category: 'tech',
+    tags: ['react', 'fiber', 'reconciler', 'hooks'],
+    pageTitle: 'React Fiber | Reconciler Internals',
+    description: '用交互式小实验理解 React Fiber：工作循环、双缓冲、render/commit、时间切片、lanes、keys 与 Hooks 链表。',
+    load: () => import('./topics/react-fiber/Page'),
+  },
 ];
 
 export function categoryLabel(id: string): string {

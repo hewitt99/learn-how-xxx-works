@@ -1,8 +1,12 @@
-# 前端打包与性能 · Bundling & Performance
+# 学习入口 · Learn Hub
 
-A single-page, interactive Chinese tutorial on frontend bundling and performance. Nine lessons take the reader from one oversized bundle to the full build-and-load pipeline, and each lesson has a small "试一试" simulation.
+`https://learn.hewitt99.cn/` 是交互教程的入口。首页按分类列出已经写好的课题，并提供搜索。每个课题是独立路由上的中文教程，带「试一试」练习。
 
-The simulations run entirely in the browser. Their sizes and timings are illustrative, and no real bundler is involved.
+当前课题：
+
+- [`/bundling`](https://learn.hewitt99.cn/bundling) 前端打包与性能
+
+练习都在浏览器里模拟，数字是示意数据。
 
 ## Run locally
 
@@ -13,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (by default http://localhost:5173).
+Open the URL Vite prints (by default http://localhost:5173). Direct visits to a topic path such as `/bundling` work in Vite because the app is a single-page fallback.
 
 ## Build
 
@@ -24,15 +28,40 @@ npm run preview
 
 `npm run build` type-checks the project and writes a static site to `dist/`. `npm run preview` serves that build locally.
 
+On Vercel, `vercel.json` rewrites unknown paths to `index.html`, so refreshing `/bundling` still loads the app.
+
 ## Project layout
 
-- `index.html` holds the page metadata, including the canonical URL `https://learn.hewitt99.cn/`.
-- `src/App.tsx` contains the hero, the lesson order, and the footer.
+- `index.html` holds the default hub metadata. Each route then updates title and canonical URL.
+- `src/topics.ts` is the topic registry: slug, title, summary, category, tags, and a lazy-loaded page.
+- `src/Hub.tsx` is the Chinese hub: intro, search, and category filter.
+- `src/topics/bundling/Page.tsx` is the bundling tutorial shell.
+- `src/lessons/` has one file per bundling lesson.
 - `src/ui.tsx` contains the shared lesson layout, code panel, controls, and diagram helpers.
-- `src/lessons/` has one file per lesson with its copy and widget.
 - `src/styles.css` defines the theme and responsive layout.
 
-## Lessons
+## Add a new topic
+
+1. Add the category to `CATEGORIES` in `src/topics.ts` if it is new. The hub only shows categories that already have a topic.
+2. Create a page module that default-exports the topic UI, for example `src/topics/<slug>/Page.tsx`. Reuse `Lesson`, `Tiles`, `Code`, and the dark theme in `src/ui.tsx` / `src/styles.css`. Put a link back to `/`.
+3. Append one object to `TOPICS`:
+
+```ts
+{
+  slug: 'example',
+  title: '课题标题',
+  summary: '一两句摘要。',
+  category: 'tech',
+  tags: ['tag'],
+  pageTitle: '课题标题 | Example',
+  description: '给搜索引擎和分享卡片用的说明。',
+  load: () => import('./topics/example/Page'),
+}
+```
+
+The route is `/<slug>`. Do not add a topic to the registry until its page exists.
+
+## Bundling lessons
 
 1. Bundle: pile features into one file and watch first-load time.
 2. Module Graph: rewrite imports and see unreachable or circular dependencies.

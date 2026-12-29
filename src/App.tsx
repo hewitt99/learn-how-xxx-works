@@ -5,10 +5,10 @@ import { navigate, normalizePath } from './nav';
 import { findTopic } from './topics';
 
 const HUB_META = {
-  title: '学习入口 | Learn Hub',
-  description: 'learn.hewitt99.cn 的学习入口。按分类浏览已经写好的交互教程，并用搜索快速找到课题。',
+  title: '万物如何运转 | How things work',
+  description: '拆开看看万物如何运转。从已经写好的交互课题开始，按分类浏览，也可以搜索。',
   path: '/',
-  siteName: '学习入口',
+  siteName: '万物如何运转',
 };
 
 function usePathname() {
@@ -60,10 +60,10 @@ export default function App() {
       return;
     }
     applyPageMeta({
-      title: '未找到课题 | Learn Hub',
+      title: '没有这篇 | 万物如何运转',
       description: HUB_META.description,
       path,
-      siteName: '学习入口',
+      siteName: '万物如何运转',
     });
   }, [path, topic]);
 
@@ -85,10 +85,10 @@ export default function App() {
         <main className="hub-main">
           <div className="card">
             <h1 className="mono">没有这个课题</h1>
-            <p className="muted">回到入口看看已经写好的内容。</p>
+            <p className="muted">回到首页看看已经写好的内容。</p>
             <p>
               <a className="btn primary" href="/">
-                返回入口
+                返回首页
               </a>
             </p>
           </div>

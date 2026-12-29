@@ -80,6 +80,15 @@ code {
 .f4 { bottom: 12%; left: 22%; color: rgba(180, 140, 255, 0.25); animation-delay: -5s; }
 .f5 { bottom: 14%; right: 22%; color: rgba(255, 71, 87, 0.22); animation-delay: -3s; }
 .hero-inner { position: relative; max-width: 48rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; animation: rise 0.8s ease both; }
+.topic-hero-stagger { animation: none; }
+.topic-hero-stagger > * { animation: rise 0.7s ease both; }
+.topic-hero-stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.topic-hero-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.topic-hero-stagger > *:nth-child(3) { animation-delay: 0.22s; }
+.topic-hero-stagger > *:nth-child(4) { animation-delay: 0.32s; }
+.topic-hero-stagger > *:nth-child(5) { animation-delay: 0.42s; }
+.topic-hero-stagger > *:nth-child(6) { animation-delay: 0.52s; }
+.topic-hero-stagger > *:nth-child(7) { animation-delay: 0.62s; }
 .logo { width: 112px; height: 112px; fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .logo-in { stroke: var(--cyan); animation: floaty 3s ease-in-out infinite; }
 .logo-in.l2 { stroke: var(--amber); animation-delay: -1.5s; }
@@ -301,8 +310,17 @@ pre { margin: 0; padding: 0.85rem 1rem; font-size: 0.8rem; line-height: 1.65; wh
 
 /* Hub */
 .hub-hero { min-height: 0; padding: 4.5rem 1.25rem 2.5rem; }
-.hub-hero .hero-inner { gap: 1rem; }
+.hub-hero .hero-inner { gap: 1rem; animation: none; }
 .hub-hero .cue { margin-top: 0.4rem; }
+.hub-hero-stagger > * { animation: rise 0.7s ease both; }
+.hub-hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.hub-hero-stagger > *:nth-child(2) { animation-delay: 0.16s; }
+.hub-hero-stagger > *:nth-child(3) { animation-delay: 0.28s; }
+.hub-hero-stagger > *:nth-child(4) { animation-delay: 0.4s; }
+.hub-hero-stagger > *:nth-child(5) { animation-delay: 0.52s; }
+.hub-hero-stagger > *:nth-child(6) { animation-delay: 0.64s; }
+.hub-enter.is-shown { animation: rise 0.65s ease both; }
+.hub-card-enter { animation: rise 0.65s ease both; }
 .hub-main {
   max-width: 58rem;
   margin: 0 auto;

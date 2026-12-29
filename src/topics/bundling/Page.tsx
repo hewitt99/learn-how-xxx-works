@@ -29,7 +29,7 @@ export default function BundlingPage() {
   return (
     <>
       <a className="back-hub mono" href="/">
-        <ArrowLeft size={14} aria-hidden /> 返回入口
+        <ArrowLeft size={14} aria-hidden /> 返回首页
       </a>
       <header className="hero">
         <div className="hero-grid" aria-hidden />
@@ -38,7 +38,7 @@ export default function BundlingPage() {
         {FLOATERS.map((Icon, i) => (
           <Icon key={i} className={`floater f${i}`} aria-hidden />
         ))}
-        <div className="hero-inner">
+        <div className="hero-inner topic-hero-stagger">
           <Logo />
           <p className="eyebrow mono">Frontend Performance Lab</p>
           <h1 className="mono">

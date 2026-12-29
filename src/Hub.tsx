@@ -31,20 +31,20 @@ export default function Hub() {
         <BookOpen className="floater f0" aria-hidden />
         <Compass className="floater f1" aria-hidden />
         <Search className="floater f3" aria-hidden />
-        <div className="hero-inner">
-          <p className="eyebrow mono">Learn Hub</p>
+        <div className="hero-inner hub-hero-stagger">
+          <p className="eyebrow mono">How things work</p>
           <h1 className="mono">
-            学习入口
-            <span>How things work</span>
+            万物如何运转
+            <span>拆开看看里面发生了什么</span>
           </h1>
           <p className="hero-sub">
-            这里收集已经写好的交互教程。先从现有课题开始，之后会陆续加入技术、生活、历史、心理等方向。
+            从眼前这些交互课题开始。点开一个，动手试一试，看看技术、以及更多日常事物是怎么运转的。
           </p>
           <a className="start tint" href="#topics">
             <span className="mono">
               <b>$</b> open topic --interactive
             </span>
-            <strong className="mono">挑选课题 →</strong>
+            <strong className="mono">挑一个看看 →</strong>
           </a>
           <a className="cue mono" href="#topics">
             Scroll to topics <ArrowDown size={14} aria-hidden />
@@ -53,7 +53,7 @@ export default function Hub() {
       </header>
 
       <main id="topics" className="hub-main">
-        <Reveal className="hub-toolbar card">
+        <Reveal className="hub-toolbar card hub-enter">
           <label className="hub-search">
             <Search size={16} aria-hidden />
             <input
@@ -82,11 +82,16 @@ export default function Hub() {
             const items = visible.filter((t) => t.category === c.id);
             if (items.length === 0) return null;
             return (
-              <Reveal key={c.id} className="hub-group">
+              <Reveal key={c.id} className="hub-group hub-enter">
                 <h2 className="mono hub-group-title">{c.label}</h2>
                 <div className="hub-grid">
-                  {items.map((t) => (
-                    <a key={t.slug} className="topic-card tint" href={topicPath(t.slug)} style={tone('mint')}>
+                  {items.map((t, i) => (
+                    <a
+                      key={t.slug}
+                      className="topic-card tint hub-card-enter"
+                      href={topicPath(t.slug)}
+                      style={tone('mint', { animationDelay: `${0.12 + i * 0.1}s` })}
+                    >
                       <p className="eyebrow mono">{categoryLabel(t.category)}</p>
                       <h3 className="mono">{t.title}</h3>
                       <p>{t.summary}</p>
@@ -105,8 +110,8 @@ export default function Hub() {
       </main>
 
       <footer className="footer mono">
-        <p>只列出已经写好的课题。新分类会在有内容后出现。</p>
-        <p>learn.hewitt99.cn · hub ready</p>
+        <p>先从这几篇看起。新的课题写好了，就会出现在这里。</p>
+        <p>learn.hewitt99.cn · 慢慢拆，慢慢看</p>
       </footer>
     </>
   );

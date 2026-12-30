@@ -406,6 +406,25 @@ pre { margin: 0; padding: 0.85rem 1rem; font-size: 0.8rem; line-height: 1.65; wh
 }
 input[type='range'] { width: 100%; accent-color: var(--mint); }
 
+/* Algorithms */
+.algo-chars { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.algo-ch {
+  min-width: 1.7rem;
+  padding: 0.28rem 0.2rem;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 159, 0.35);
+  background: rgba(0, 255, 159, 0.08);
+  color: var(--mint);
+  font-size: 0.82rem;
+}
+.algo-ch.sp {
+  border-style: dashed;
+  border-color: #444;
+  background: #161616;
+  color: var(--muted);
+}
+
 /* Motion */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.is-shown { opacity: 1; transform: none; }

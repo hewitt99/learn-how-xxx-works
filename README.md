@@ -6,6 +6,8 @@
 
 - [`/bundling`](https://learn.hewitt99.cn/bundling) 前端打包与性能
 - [`/react-fiber`](https://learn.hewitt99.cn/react-fiber) React Fiber
+- [`/algorithms`](https://learn.hewitt99.cn/algorithms) 算法
+- [`/algorithms/reverse-words`](https://learn.hewitt99.cn/algorithms/reverse-words) 151. 反转字符串中的单词
 
 练习都在浏览器里模拟，数字是示意数据。
 
@@ -39,6 +41,9 @@ On Vercel, `vercel.json` rewrites unknown paths to `index.html`, so refreshing `
 - `src/topics/bundling/Page.tsx` is the bundling tutorial shell.
 - `src/lessons/` has one file per bundling lesson.
 - `src/topics/react-fiber/` is the React Fiber tutorial and its lessons.
+- `src/algorithms/registry.ts` lists algorithm problems. Add a problem there plus a lazy page.
+- `src/algorithms/Page.tsx` is the algorithms module index.
+- `src/algorithms/reverse-words/` is LeetCode 151.
 - `src/ui.tsx` contains the shared lesson layout, code panel, controls, and diagram helpers.
 - `src/styles.css` defines the theme and responsive layout.
 
@@ -63,6 +68,12 @@ On Vercel, `vercel.json` rewrites unknown paths to `index.html`, so refreshing `
 
 The route is `/<slug>`. Do not add a topic to the registry until its page exists.
 
+## Add a new algorithm problem
+
+1. Create `src/algorithms/<slug>/Page.tsx` that default-exports the problem UI.
+2. Append one object to `PROBLEMS` in `src/algorithms/registry.ts`.
+3. The route is `/algorithms/<slug>`. The module index at `/algorithms` reads that registry.
+
 ## Bundling lessons
 
 1. Bundle: pile features into one file and watch first-load time.
@@ -86,3 +97,8 @@ The route is `/<slug>`. Do not add a topic to the registry until its page exists
 7. Lanes and priorities.
 8. Reconciliation and keys.
 9. Hooks linked list, then the full picture.
+
+## Algorithms
+
+1. `/algorithms` lists problems from `src/algorithms/registry.ts`.
+2. LeetCode 151: problem and edges, split/reverse/join, in-place reverse, complexity.

@@ -1,5 +1,6 @@
-import { Suspense, lazy, useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ComponentType, type MouseEvent } from 'react';
 import Hub from './Hub';
+import { findProblem } from './algorithms/registry';
 import { applyPageMeta } from './meta';
 import { navigate, normalizePath } from './nav';
 import { findTopic } from './topics';
@@ -43,11 +44,22 @@ function onInternalClick(e: MouseEvent<HTMLDivElement>) {
 export default function App() {
   const path = usePathname();
   const topic = findTopic(path);
-  const TopicPage = useMemo(() => (topic ? lazy(topic.load) : null), [topic]);
+  const problem = findProblem(path);
+  const load = topic?.load ?? problem?.load;
+  const Page = useMemo(() => (load ? lazy(load as () => Promise<{ default: ComponentType }>) : null), [load]);
 
   useEffect(() => {
     if (path === '/') {
       applyPageMeta(HUB_META);
+      return;
+    }
+    if (problem) {
+      applyPageMeta({
+        title: problem.pageTitle,
+        description: problem.description,
+        path: `/algorithms/${problem.slug}`,
+        siteName: problem.title,
+      });
       return;
     }
     if (topic) {
@@ -65,12 +77,14 @@ export default function App() {
       path,
       siteName: '万物如何运转',
     });
-  }, [path, topic]);
+  }, [path, topic, problem]);
+
+  const missing = path !== '/' && !topic && !problem;
 
   return (
     <div onClick={onInternalClick}>
       {path === '/' && <Hub />}
-      {topic && TopicPage && (
+      {Page && (topic || problem) && (
         <Suspense
           fallback={
             <p className="route-fallback mono" role="status">
@@ -78,10 +92,10 @@ export default function App() {
             </p>
           }
         >
-          <TopicPage />
+          <Page />
         </Suspense>
       )}
-      {path !== '/' && !topic && (
+      {missing && (
         <main className="hub-main">
           <div className="card">
             <h1 className="mono">没有这个课题</h1>

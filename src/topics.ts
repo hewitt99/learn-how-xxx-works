@@ -8,6 +8,7 @@ export type Category = {
 /** Add a category here; the hub only shows categories that already have a topic. */
 export const CATEGORIES: Category[] = [
   { id: 'tech', label: '技术' },
+  { id: 'algo', label: '算法' },
   { id: 'life', label: '生活' },
   { id: 'knowledge', label: '常识' },
   { id: 'history', label: '历史' },
@@ -46,6 +47,16 @@ export const TOPICS: Topic[] = [
     pageTitle: 'React Fiber | Reconciler Internals',
     description: '用交互式小实验理解 React Fiber：工作循环、双缓冲、render/commit、时间切片、lanes、keys 与 Hooks 链表。',
     load: () => import('./topics/react-fiber/Page'),
+  },
+  {
+    slug: 'algorithms',
+    title: '算法',
+    summary: '一道题拆开看：先讲题意和边界，再用分步演示把解法走一遍。',
+    category: 'algo',
+    tags: ['algorithm', 'leetcode', 'string'],
+    pageTitle: '算法 | Algorithms',
+    description: '算法模块入口。当前第一题是 LeetCode 151 反转字符串中的单词。',
+    load: () => import('./algorithms/Page'),
   },
 ];
 

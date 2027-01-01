@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowLeft, Box, Braces, FileCode2, GitBranch, Package, Zap } from 'lucide-react';
-import { Lesson } from '../../ui';
+import { ArrowDown, Box, Braces, FileCode2, GitBranch, Package, Zap } from 'lucide-react';
+import { Crumbs, Lesson } from '../../ui';
 import { problem } from '../../lessons/Problem';
 import { moduleGraph } from '../../lessons/ModuleGraph';
 import { chunks } from '../../lessons/Chunks';
@@ -28,9 +28,7 @@ function Logo() {
 export default function BundlingPage() {
   return (
     <>
-      <a className="back-hub mono" href="/">
-        <ArrowLeft size={14} aria-hidden /> 返回首页
-      </a>
+      <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: '前端打包与性能' }]} />
       <header className="hero">
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />

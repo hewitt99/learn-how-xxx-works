@@ -366,22 +366,40 @@ pre { margin: 0; padding: 0.85rem 1rem; font-size: 0.8rem; line-height: 1.65; wh
 .topic-card p { color: #c4c4c4; font-size: 0.95rem; }
 .topic-tags { color: var(--muted) !important; font-size: 0.75rem !important; }
 .hub-empty { text-align: center; padding: 2rem 1rem; }
-.back-hub {
-  position: sticky;
-  top: 0;
-  z-index: 5;
+.crumbs {
+  position: relative;
+  z-index: 1;
+  padding: 1.05rem 1.25rem 0.15rem;
+  animation: rise 0.7s ease both;
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 72rem;
+}
+.crumbs li { display: inline-flex; align-items: center; min-width: 0; }
+.crumbs a,
+.crumbs [aria-current='page'] {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin: 0.85rem 1.25rem 0;
-  padding: 0.4rem 0.75rem;
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--mint);
-  background: rgba(10, 10, 10, 0.82);
-  border: 1px solid rgba(0, 255, 159, 0.35);
-  backdrop-filter: blur(8px);
+  min-height: 2.25rem;
+  padding: 0.15rem 0.1rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
+.crumbs a {
+  color: var(--mint);
+  text-decoration: none;
+}
+.crumbs a:hover,
+.crumbs a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.crumbs [aria-current='page'] { color: var(--muted); }
+.crumbs-sep { color: #555; padding: 0 0.45rem; }
 .route-fallback { min-height: 50svh; display: grid; place-items: center; color: var(--muted); }
 
 /* Fiber */
@@ -436,6 +454,9 @@ input[type='range'] { width: 100%; accent-color: var(--mint); }
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 
 @media (max-width: 760px) {
+  .crumbs { padding: 0.85rem 1rem 0.1rem; }
+  .crumbs a,
+  .crumbs [aria-current='page'] { font-size: 0.78rem; }
   .lesson { padding: 4rem 1rem; gap: 1.5rem; }
   .card { padding: 1rem; }
   .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

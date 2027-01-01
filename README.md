@@ -44,7 +44,7 @@ On Vercel, `vercel.json` rewrites unknown paths to `index.html`, so refreshing `
 - `src/algorithms/registry.ts` lists algorithm problems. Add a problem there plus a lazy page.
 - `src/algorithms/Page.tsx` is the algorithms module index.
 - `src/algorithms/reverse-words/` is LeetCode 151.
-- `src/ui.tsx` contains the shared lesson layout, code panel, controls, and diagram helpers.
+- `src/ui.tsx` contains the shared lesson layout, code panel, controls, diagram helpers, and the in-flow breadcrumb trail.
 - `src/styles.css` defines the theme and responsive layout.
 
 ## Add a new topic

@@ -272,3 +272,28 @@ export const fmtMs = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s`
 export function toggleIn<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
+
+export type Crumb = { label: string; href?: string };
+
+/** In-flow trail back to parent pages. The last item is the current page. */
+export function Crumbs({ items }: { items: Crumb[] }) {
+  return (
+    <nav className="crumbs mono" aria-label="面包屑">
+      <ol>
+        {items.map((item, i) => {
+          const last = i === items.length - 1;
+          return (
+            <li key={`${item.label}-${i}`}>
+              {i > 0 && (
+                <span className="crumbs-sep" aria-hidden>
+                  /
+                </span>
+              )}
+              {item.href && !last ? <a href={item.href}>{item.label}</a> : <span aria-current={last ? 'page' : undefined}>{item.label}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}

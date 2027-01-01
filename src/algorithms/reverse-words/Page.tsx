@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowLeft, Binary, Scissors, Space, Type } from 'lucide-react';
-import { Lesson } from '../../ui';
+import { ArrowDown, Binary, Scissors, Space, Type } from 'lucide-react';
+import { Crumbs, Lesson } from '../../ui';
 import { compareLesson, inplaceLesson, problemLesson, splitLesson } from './lessons';
 
 const LESSONS = [problemLesson, splitLesson, inplaceLesson, compareLesson];
@@ -8,9 +8,13 @@ const FLOATERS = [Binary, Scissors, Space, Type];
 export default function ReverseWordsPage() {
   return (
     <>
-      <a className="back-hub mono" href="/algorithms">
-        <ArrowLeft size={14} aria-hidden /> 返回算法
-      </a>
+      <Crumbs
+        items={[
+          { label: '万物如何运转', href: '/' },
+          { label: '算法', href: '/algorithms' },
+          { label: '反转字符串中的单词' },
+        ]}
+      />
       <header className="hero">
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />

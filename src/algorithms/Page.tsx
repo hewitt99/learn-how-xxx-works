@@ -1,15 +1,13 @@
-import { ArrowLeft, Binary, Braces, ListOrdered } from 'lucide-react';
+import { Binary, Braces, ListOrdered } from 'lucide-react';
 import { PROBLEMS, problemPath } from './registry';
-import { Reveal, tone } from '../ui';
+import { Crumbs, Reveal, tone } from '../ui';
 
 const FLOATERS = [Binary, Braces, ListOrdered];
 
 export default function AlgorithmsPage() {
   return (
     <>
-      <a className="back-hub mono" href="/">
-        <ArrowLeft size={14} aria-hidden /> 返回首页
-      </a>
+      <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: '算法' }]} />
       <header className="hero hub-hero">
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />

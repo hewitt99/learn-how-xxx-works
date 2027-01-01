@@ -366,6 +366,15 @@ pre { margin: 0; padding: 0.85rem 1rem; font-size: 0.8rem; line-height: 1.65; wh
 .topic-card p { color: #c4c4c4; font-size: 0.95rem; }
 .topic-tags { color: var(--muted) !important; font-size: 0.75rem !important; }
 .hub-empty { text-align: center; padding: 2rem 1rem; }
+.hero > .crumbs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+.hero:has(> .crumbs) { padding-top: 4.4rem; }
+.hub-hero:has(> .crumbs) { padding-top: 4.8rem; }
 .crumbs {
   position: relative;
   z-index: 1;
@@ -455,6 +464,8 @@ input[type='range'] { width: 100%; accent-color: var(--mint); }
 
 @media (max-width: 760px) {
   .crumbs { padding: 0.85rem 1rem 0.1rem; }
+  .hero:has(> .crumbs) { padding-top: 4.6rem; }
+  .hub-hero:has(> .crumbs) { padding-top: 4.6rem; }
   .crumbs a,
   .crumbs [aria-current='page'] { font-size: 0.78rem; }
   .lesson { padding: 4rem 1rem; gap: 1.5rem; }

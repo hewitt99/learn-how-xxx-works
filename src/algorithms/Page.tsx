@@ -7,8 +7,8 @@ const FLOATERS = [Binary, Braces, ListOrdered];
 export default function AlgorithmsPage() {
   return (
     <>
-      <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: '算法' }]} />
       <header className="hero hub-hero">
+        <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: '算法' }]} />
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />
         <div className="glow g2" aria-hidden />

@@ -8,14 +8,14 @@ const FLOATERS = [Binary, Scissors, Space, Type];
 export default function ReverseWordsPage() {
   return (
     <>
-      <Crumbs
-        items={[
-          { label: '万物如何运转', href: '/' },
-          { label: '算法', href: '/algorithms' },
-          { label: '反转字符串中的单词' },
-        ]}
-      />
       <header className="hero">
+        <Crumbs
+          items={[
+            { label: '万物如何运转', href: '/' },
+            { label: '算法', href: '/algorithms' },
+            { label: '反转字符串中的单词' },
+          ]}
+        />
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />
         <div className="glow g2" aria-hidden />

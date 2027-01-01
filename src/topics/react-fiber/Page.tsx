@@ -28,8 +28,8 @@ function Logo() {
 export default function ReactFiberPage() {
   return (
     <>
-      <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: 'React Fiber' }]} />
       <header className="hero">
+        <Crumbs items={[{ label: '万物如何运转', href: '/' }, { label: 'React Fiber' }]} />
         <div className="hero-grid" aria-hidden />
         <div className="glow g1" aria-hidden />
         <div className="glow g2" aria-hidden />
